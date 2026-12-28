@@ -10,3 +10,6 @@ Research/educational rover only. No hardware or camera tests were performed in t
 
 ## Build verification
 PASS. Arduino ESP32 core 3.3.8, AI Thinker ESP32-CAM target. Flash 1,049,441 bytes (33%); RAM 57,248 bytes (17%). No hardware, camera or motor test performed.
+
+## Browser preview
+[Standalone educational interface source](docs/index.html). Local mock of original camera rover interface: camera placeholder, direction selection and UI quality mode. No image/video/stream, network calls, camera or motor control. No device commands or telemetry are sent. Local interaction and JavaScript syntax checks passed.

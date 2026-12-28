@@ -1,0 +1,61 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09121e">
+<title>TronicsHub | Rover Control</title>
+<style>
+:root{color-scheme:dark;--bg:#07111c;--pane:#101e2c;--panel:#132435;--border:#284056;--txt:#eef6fc;--muted:#91a5b5;--mint:#38e3c4;--danger:#ff677e;--blue:#75b8ff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}body{background:radial-gradient(ellipse at 20% -10%,#13304a 0%,transparent 42%),var(--bg);color:var(--txt);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.shell{width:min(1200px,100%);margin:auto;padding:clamp(14px,3vw,32px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:48px;height:48px;border:1px solid #3c7d8f;border-radius:16px;display:grid;place-items:center;color:var(--mint);background:#183545;font-weight:900;letter-spacing:-2px}.brand h1{font-size:clamp(19px,2.4vw,26px);margin:0 0 3px;font-weight:800;letter-spacing:.2px}.brand small{color:var(--muted);font-size:12px;letter-spacing:.4px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:100px;background:var(--pane);font-size:13px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e7b15a;box-shadow:0 0 0 4px #e7b15a1f}.dot.online{background:var(--mint);box-shadow:0 0 0 4px #38e3c41a}.dot.offline{background:var(--danger);box-shadow:0 0 0 4px #ff677e20}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,#102031,#0c1927);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 15px 45px #0002}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px}.eyebrow{display:block;color:var(--mint);font-size:10px;letter-spacing:2.2px;font-weight:800;text-transform:uppercase;margin-bottom:5px}.panel h2{margin:0;font-size:19px;font-weight:760}.sub{color:var(--muted);font-size:12px}.feed{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at center,#18354b 0%,#081421 65%);display:flex;align-items:center;justify-content:center;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.feed img{width:100%;height:100%;object-fit:contain;display:block}.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#bad0db;pointer-events:none;text-align:center}.empty svg{opacity:.7}.empty p{font-size:12px;margin:0;color:var(--muted)}.crosshair{position:absolute;top:50%;left:50%;width:34px;height:34px;border:1px solid #ffffff44;border-radius:100px;transform:translate(-50%,-50%);pointer-events:none}.crosshair:after,.crosshair:before{content:"";position:absolute;background:#ffffff66}.crosshair:before{width:12px;height:1px;top:16px;left:10px}.crosshair:after{width:1px;height:12px;top:10px;left:16px}.feed-overlay{position:absolute;top:12px;right:12px;display:flex;gap:8px;direction:ltr}.chip{background:#061521bb;backdrop-filter:blur(7px);border:1px solid #53728788;padding:6px 10px;border-radius:8px;color:#d6e9f2;font-size:11px;font-weight:700}.live{color:var(--mint)}.feed-bottom{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 20px}.segmented{display:flex;gap:5px;border:1px solid var(--border);border-radius:12px;padding:4px;background:#071420}.segmented button{border:0;padding:8px 12px;border-radius:8px;color:var(--muted);background:transparent;font-size:12px;font-weight:700}.segmented button.selected{background:#1a4d53;color:#b4fff0}.statline{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px}.statline strong{color:var(--txt);font-variant-numeric:tabular-nums}
+.drive-body{padding:10px 20px 20px}.instruction{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #295463;border-radius:12px;background:#102b37;color:#adced7;font-size:12px;line-height:1.6;margin-bottom:20px}.pad{width:min(310px,100%);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,83px);gap:10px;direction:ltr}.arrow{border:1px solid #31506a;border-radius:19px;background:linear-gradient(160deg,#203749,#142a3d);color:#dceffd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 0 #07131f;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .08s,transform .08s}.arrow b{font-size:30px;line-height:1}.arrow span{font-size:10px;color:#a2bdcd}.arrow:active,.arrow.active{background:#176258;border-color:var(--mint);box-shadow:0 2px 0 #07131f;transform:translateY(3px);color:#fff}.arrow.active span{color:#d4fff3}.up{grid-area:1/2}.left{grid-area:2/1}.stop{grid-area:2/2;border-color:#8c3b55;background:linear-gradient(145deg,#4e2437,#351b2e);color:#ffcdd5}.stop b{font-size:23px}.right{grid-area:2/3}.down{grid-area:3/2}.stop:active{background:#953a51}.drive-state{text-align:center;border-top:1px solid var(--border);margin-top:26px;padding-top:20px}.drive-state .label{font-size:12px;color:var(--muted);margin-bottom:6px}.drive-state strong{font-size:23px;color:var(--mint)}.footnote{color:var(--muted);font-size:12px;line-height:1.9;padding:14px 20px 20px;border-top:1px solid var(--border)}.key{display:inline-block;border:1px solid #395063;border-bottom-width:3px;padding:2px 7px;background:#112436;border-radius:6px;font-size:10px;color:#d1e7f4;margin:0 2px;direction:ltr}
+footer{color:#647f91;text-align:center;margin-top:24px;font-size:11px;letter-spacing:.4px}#toast{position:fixed;left:16px;bottom:16px;background:#172b3b;border:1px solid #446278;border-radius:12px;box-shadow:0 12px 40px #0005;padding:10px 14px;max-width:min(360px,calc(100% - 32px));color:#dff4f8;font-size:12px;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}#toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.pad{width:min(330px,100%)}}@media(max-width:480px){.shell{padding:12px}.panel{border-radius:17px}.panel-title{padding:15px}.brand-mark{width:42px;height:42px}.feed-bottom{padding:12px;align-items:start}.pad{grid-template-rows:repeat(3,72px);gap:9px}.drive-body{padding:8px 14px 18px}.arrow{border-radius:15px}.statline{gap:10px}}
+</style>
+</head>
+<body><div role="status" style="position:sticky;top:0;z-index:9999;background:#123b3b;color:#fff;padding:12px;text-align:center;font:600 14px system-ui">SIMULATION ONLY · Educational interface preview · No camera, no device, no motor control</div>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="brand-mark">TH</div><div><h1>TronicsHub <span style="font-weight:450;color:#95b0c2">ROVER</span></h1><small>ONE CIRCUIT AT A TIME · REMOTE CONTROL</small></div></div>
+    <div class="badge"><span id="dot" class="dot"></span><span id="conn">OFFLINE PREVIEW</span></div>
+  </header>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-title"><div><span class="eyebrow">Camera layout / OV3660</span><h2>البث المباشر</h2></div><span class="sub" id="cameraText">No camera connected</span></div>
+      <div class="feed">
+        
+        <div id="empty" class="empty"><strong>No camera feed</strong><p>Offline interface preview; no video or images are displayed.</p></div>
+        <div class="feed-overlay"><span class="chip">OFFLINE</span><span class="chip" id="fps">-- FPS</span></div>
+      </div>
+      <div class="feed-bottom"><div class="segmented" role="group" aria-label="وضع بث الكاميرا"><button class="selected" id="modeFast" type="button">أولوية القيادة</button><button id="modeClear" type="button">صورة أوضح</button></div><div class="statline"><span>الذاكرة <strong id="heap">--</strong></span><span id="controlType">LOCAL PREVIEW</span><span>PSRAM <strong id="psram">--</strong></span></div></div>
+      <div style="padding:0 20px 14px"><button id="videoToggle" disabled type="button" style="background:#123143;border:1px solid #32657c;color:#d9e9f2;border-radius:10px;padding:9px 16px;font-weight:700">Camera disabled</button></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><div><span class="eyebrow">Drive / L298N</span><h2>لوحة القيادة</h2></div><span class="sub">Local selection only</span></div>
+      <div class="drive-body">
+        <div class="instruction">Preview directional UI selections only. Nothing is transmitted and no vehicle moves.</div>
+        <div class="pad" id="pad">
+          <button class="arrow up" data-dir="f" type="button" aria-label="للأمام"><b>↑</b><span>أمام</span></button>
+          <button class="arrow left" data-dir="l" type="button" aria-label="لليسار"><b>←</b><span>يسار</span></button>
+          <button class="arrow stop" data-dir="s" type="button" aria-label="توقف"><b>■</b><span>توقف</span></button>
+          <button class="arrow right" data-dir="r" type="button" aria-label="لليمين"><b>→</b><span>يمين</span></button>
+          <button class="arrow down" data-dir="b" type="button" aria-label="للخلف"><b>↓</b><span>خلف</span></button>
+        </div>
+        <div class="drive-state"><div class="label">Local UI selection</div><strong id="motion">No selection</strong></div>
+      </div>
+      <div class="footnote">Educational preview; keyboard and physical drive controls are not connected.</div>
+    </section>
+  </main>
+  <footer>TRONICSHUB ROVER · OFFLINE EDUCATIONAL BROWSER PREVIEW</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>const labels={f:"Forward",b:"Backward",l:"Left",r:"Right",s:"Stop"};document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("motion").textContent=labels[b.dataset.dir]+" · interface only";})); const modes=["modeFast","modeClear"];modes.forEach(id=>document.getElementById(id).addEventListener("click",()=>modes.forEach(m=>document.getElementById(m).classList.toggle("selected",m===id))));</script></body>
+</html>
