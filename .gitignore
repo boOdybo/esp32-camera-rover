@@ -1,0 +1,9 @@
+build/
+*.bin
+*.elf
+*.log
+*.jpg
+*.jpeg
+*.mp4
+.env
+secrets.h
