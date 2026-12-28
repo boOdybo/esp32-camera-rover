@@ -16,7 +16,7 @@ An educational ground-rover firmware prototype combining a camera-enabled ESP32 
 The firmware hosts a camera stream and parses direction messages separately from the dedicated motor task. The online preview uses only local UI mock state.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["OV3660 camera"]:::input
     B["Initialize camera and HTTP stream"]:::logic
     C["Local MJPEG view"]:::output
